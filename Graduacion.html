@@ -390,7 +390,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 240px;
+      max-height: 250px;
       overflow-y: auto;
       margin-bottom: 16px;
       padding-right: 4px;
@@ -413,6 +413,12 @@
     .wish-body {
       font-size: 0.9rem;
       color: var(--text);
+    }
+
+    .empty-wishes {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 8px 0;
     }
 
     .wish-form {
@@ -476,6 +482,11 @@
     .btn:hover {
       background: var(--accent-hover);
       transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .status-msg {
@@ -567,7 +578,7 @@
   <main class="container">
     <!-- 1. Bienvenida y Contador Regresivo -->
     <section class="card reveal">
-      <span class="hero-badge">Fiesta de Graduación</span>
+      <span class="hero-badge">Ceremonia y Fiesta de Graduación</span>
       <h1>Ing. <span class="grads-names">Jenny</span> &amp; Ing. <span class="grads-names">Armando</span></h1>
       <p class="subtitle">Viernes 18 de Diciembre, 2026 &bull; 7:00 PM &bull; Recepciones Ruby</p>
 
@@ -734,28 +745,21 @@
       </div>
     </section>
 
-    <!-- 6. Muro de Buenos Deseos -->
+    <!-- 6. Muro de Buenos Deseos (Sincronizado en Firestore por evento) -->
     <section class="card reveal" id="deseos">
       <h2>Muro de Buenos Deseos</h2>
       <div class="wishes-list" id="wishes-list">
-        <div class="wish-card">
-          <div class="wish-author">Valeria R.</div>
-          <div class="wish-body">¡Muchas felicidades a la Ing. Jenny (Ingeniero Forestal) y al Ing. Armando (Desarrollo y Gestión de Software)! Nos vemos en Recepciones Ruby a las 7.</div>
-        </div>
-        <div class="wish-card">
-          <div class="wish-author">Diego M.</div>
-          <div class="wish-body">Todo el éxito en esta nueva etapa como ingenieros, ¡a festejar en grande!</div>
-        </div>
+        <p class="empty-wishes" id="empty-wishes">Aún no hay mensajes. ¡Sé el primero en felicitar a Jenny y Armando!</p>
       </div>
 
       <form class="wish-form" id="wish-form">
         <input type="text" id="wish-name" placeholder="Tu nombre" required />
         <input type="text" id="wish-text" placeholder="Escribe tus felicitaciones para Jenny y Armando..." required />
-        <button type="submit" class="btn">Publicar</button>
+        <button type="submit" class="btn" id="wish-submit">Publicar</button>
       </form>
     </section>
 
-    <!-- 7. Confirmación de Asistencia (RSVP) -->
+    <!-- 7. Confirmación de Asistencia (RSVP en Firestore + WhatsApp) -->
     <section class="card reveal" id="rsvp">
       <h2>Confirmar Asistencia</h2>
       <form class="rsvp-form" id="rsvp-form">
@@ -789,13 +793,53 @@
           </div>
         </div>
 
-        <button type="submit" class="btn">Enviar confirmación</button>
-        <p class="status-msg" id="rsvp-status">¡Gracias! Abriendo WhatsApp para enviar tu confirmación...</p>
+        <button type="submit" class="btn" id="rsvp-submit">Enviar confirmación</button>
+        <p class="status-msg" id="rsvp-status">¡Confirmación guardada! Abriendo WhatsApp...</p>
       </form>
     </section>
   </main>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      collection,
+      addDoc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { firebaseConfig } from "./firebase-config.js";
+
+    // =========================================================================
+    // CONFIGURACIÓN DE EVENTO Y FIREBASE
+    // Lee firebaseConfig desde ./firebase-config.js (generado por `npm run build`
+    // desde .env en local o Environment Variables en Vercel).
+    // =========================================================================
+    const EVENT_ID = "graduacion-jenny-armando-2026";
+    const EVENT_META = {
+      titulo: "Graduación Ing. Jenny & Ing. Armando",
+      carreras: {
+        jenny: "Ingeniero Forestal",
+        armando: "Ingeniería en Desarrollo y Gestión de Software"
+      },
+      fecha: "2026-12-18T19:00:00",
+      salon: "Recepciones Ruby",
+      direccion: "Niños Héroes, 25084 Saltillo, Coah."
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const eventDocRef = doc(db, "eventos", EVENT_ID);
+    setDoc(eventDocRef, EVENT_META, { merge: true }).catch(console.error);
+
+    const confirmacionesRef = collection(db, "eventos", EVENT_ID, "confirmaciones");
+    const deseosRef = collection(db, "eventos", EVENT_ID, "deseos");
+
     // 1. Animaciones al hacer scroll (IntersectionObserver)
     const revealElements = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
@@ -834,7 +878,7 @@
       }
     });
 
-    // 3. Contador Regresivo: Viernes 18 de Diciembre de 2026 a las 7:00 PM (19:00:00)
+    // 3. Contador Regresivo: Viernes 18 de Diciembre de 2026 a las 7:00 PM
     const eventDate = new Date("2026-12-18T19:00:00").getTime();
 
     function updateCountdown() {
@@ -882,11 +926,12 @@
       );
     });
 
-    // 5. Muro de Buenos Deseos (guardado local)
+    // 5. Muro de Buenos Deseos en Firestore (subcolección del evento)
     const wishForm = document.getElementById("wish-form");
     const wishesList = document.getElementById("wishes-list");
+    const wishSubmit = document.getElementById("wish-submit");
 
-    function renderWish(name, text) {
+    function createWishCard(name, text) {
       const card = document.createElement("div");
       card.className = "wish-card";
 
@@ -900,36 +945,73 @@
 
       card.appendChild(authorEl);
       card.appendChild(bodyEl);
-      wishesList.prepend(card);
+      return card;
     }
 
-    const savedWishes = JSON.parse(localStorage.getItem("party_wishes") || "[]");
-    savedWishes.forEach((w) => renderWish(w.name, w.text));
+    const q = query(deseosRef, orderBy("creadoEn", "desc"));
+    onSnapshot(q, (snapshot) => {
+      wishesList.innerHTML = "";
+      if (snapshot.empty) {
+        const emptyEl = document.createElement("p");
+        emptyEl.className = "empty-wishes";
+        emptyEl.textContent = "Aún no hay mensajes. ¡Sé el primero en felicitar a Jenny y Armando!";
+        wishesList.appendChild(emptyEl);
+        return;
+      }
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        wishesList.appendChild(createWishCard(data.nombre, data.mensaje));
+      });
+    });
 
-    wishForm.addEventListener("submit", (e) => {
+    wishForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("wish-name").value.trim();
       const text = document.getElementById("wish-text").value.trim();
       if (!name || !text) return;
 
-      renderWish(name, text);
-      savedWishes.push({ name, text });
-      localStorage.setItem("party_wishes", JSON.stringify(savedWishes));
-      wishForm.reset();
+      wishSubmit.disabled = true;
+      try {
+        await addDoc(deseosRef, {
+          nombre: name,
+          mensaje: text,
+          creadoEn: serverTimestamp()
+        });
+        wishForm.reset();
+      } catch (err) {
+        console.error("Error guardando deseo:", err);
+      } finally {
+        wishSubmit.disabled = false;
+      }
     });
 
-    // 6. Envío de Confirmación (RSVP) por WhatsApp
+    // 6. Confirmación de Asistencia (guarda en Firestore + abre WhatsApp)
     const rsvpForm = document.getElementById("rsvp-form");
     const rsvpStatus = document.getElementById("rsvp-status");
+    const rsvpSubmit = document.getElementById("rsvp-submit");
     const hostPhone = "528443854304";
 
-    rsvpForm.addEventListener("submit", (e) => {
+    rsvpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const name = document.getElementById("guest-name").value.trim();
       const attendance = document.getElementById("attendance").value;
-      const count = document.getElementById("guests-count").value;
+      const count = Number(document.getElementById("guests-count").value);
       const note = document.getElementById("guest-note").value.trim();
+
+      rsvpSubmit.disabled = true;
+
+      try {
+        await addDoc(confirmacionesRef, {
+          nombre: name,
+          asistencia: attendance,
+          personas: count,
+          nota: note || "",
+          creadoEn: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Error guardando confirmación en Firestore:", err);
+      }
 
       let message = `Hola, soy *${name}*.\nConfirmación para la graduación de *Ing. Jenny* (Ingeniero Forestal) e *Ing. Armando* (Ingeniería en Desarrollo y Gestión de Software) el Viernes 18 de diciembre (7:00 PM) en *Recepciones Ruby*: *${attendance}*\nPersonas: *${count}*`;
       if (note) {
@@ -937,6 +1019,8 @@
       }
 
       rsvpStatus.style.display = "block";
+      rsvpSubmit.disabled = false;
+
       const waUrl = `https://wa.me/${hostPhone}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
