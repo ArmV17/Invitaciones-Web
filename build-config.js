@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Carga un .env local si existe (ignorando líneas vacías o comentarios)
+// Carga un .env local si existe
 const envPath = path.resolve(".env");
 if (fs.existsSync(envPath)) {
   const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
@@ -34,5 +34,14 @@ const config = {
   measurementId: process.env.VITE_FIREBASE_MEASUREMENT_ID || ""
 };
 
+// Asegura la carpeta public/ que espera Vercel
+fs.mkdirSync("public", { recursive: true });
+
+// Genera firebase-config.js en raíz (para pruebas locales) y en public/ (para Vercel)
 const content = `export const firebaseConfig = ${JSON.stringify(config, null, 2)};\n`;
 fs.writeFileSync("firebase-config.js", content, "utf8");
+fs.writeFileSync(path.join("public", "firebase-config.js"), content, "utf8");
+
+// Copia Graduacion.html dentro de public/ como index.html y Graduacion.html
+fs.copyFileSync("Graduacion.html", path.join("public", "index.html"));
+fs.copyFileSync("Graduacion.html", path.join("public", "Graduacion.html"));
