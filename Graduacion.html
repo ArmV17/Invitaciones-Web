@@ -814,11 +814,6 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
 
-    // =========================================================================
-    // CONFIGURACIÓN DE EVENTO Y FIREBASE
-    // Lee firebaseConfig desde ./firebase-config.js (generado por `npm run build`
-    // desde .env en local o Environment Variables en Vercel).
-    // =========================================================================
     const EVENT_ID = "graduacion-jenny-armando-2026";
     const EVENT_META = {
       titulo: "Graduación Ing. Jenny & Ing. Armando",
@@ -831,11 +826,17 @@
       direccion: "Niños Héroes, 25084 Saltillo, Coah."
     };
 
+    if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId) {
+      console.error("firebaseConfig incompleto. Revisa las variables de entorno en Vercel y el build script:", firebaseConfig);
+    }
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     const eventDocRef = doc(db, "eventos", EVENT_ID);
-    setDoc(eventDocRef, EVENT_META, { merge: true }).catch(console.error);
+    setDoc(eventDocRef, EVENT_META, { merge: true }).catch((err) => {
+      console.error("Error guardando metadata del evento en Firestore:", err);
+    });
 
     const confirmacionesRef = collection(db, "eventos", EVENT_ID, "confirmaciones");
     const deseosRef = collection(db, "eventos", EVENT_ID, "deseos");
@@ -962,6 +963,8 @@
         const data = docSnap.data();
         wishesList.appendChild(createWishCard(data.nombre, data.mensaje));
       });
+    }, (err) => {
+      console.error("Error escuchando deseos en Firestore:", err);
     });
 
     wishForm.addEventListener("submit", async (e) => {
