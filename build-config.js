@@ -34,14 +34,31 @@ const config = {
   measurementId: process.env.FIREBASE_MEASUREMENT_ID || process.env.VITE_FIREBASE_MEASUREMENT_ID || ""
 };
 
-// Asegura la carpeta public/ que espera Vercel
+// Limpia y recrea public/ para el build de Vercel
+fs.rmSync("public", { recursive: true, force: true });
 fs.mkdirSync("public", { recursive: true });
 
-// Genera firebase-config.js en raíz (para pruebas locales) y en public/ (para Vercel)
+// Genera firebase-config.js en la raíz (para local) y en public/ (para Vercel)
 const content = `export const firebaseConfig = ${JSON.stringify(config, null, 2)};\n`;
 fs.writeFileSync("firebase-config.js", content, "utf8");
 fs.writeFileSync(path.join("public", "firebase-config.js"), content, "utf8");
 
-// Copia Graduacion.html dentro de public/ como index.html y Graduacion.html
-fs.copyFileSync("Graduacion.html", path.join("public", "index.html"));
-fs.copyFileSync("Graduacion.html", path.join("public", "Graduacion.html"));
+// Copia invitaciones/, img/ y mic/ a public/
+if (fs.existsSync("invitaciones")) {
+  fs.cpSync("invitaciones", path.join("public", "invitaciones"), { recursive: true });
+}
+
+if (fs.existsSync("img")) {
+  fs.cpSync("img", path.join("public", "img"), { recursive: true });
+}
+
+if (fs.existsSync("mic")) {
+  fs.cpSync("mic", path.join("public", "mic"), { recursive: true });
+}
+
+// Expone Graduacion.html en la raíz de Vercel (/) y en /Graduacion.html
+const graduacionSource = path.join("invitaciones", "Graduacion.html");
+if (fs.existsSync(graduacionSource)) {
+  fs.copyFileSync(graduacionSource, path.join("public", "index.html"));
+  fs.copyFileSync(graduacionSource, path.join("public", "Graduacion.html"));
+}
