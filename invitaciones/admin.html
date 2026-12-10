@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Privado de Asistencia | Invitaciones Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070a;
+      --surface: rgba(14, 14, 18, 0.92);
+      --surface-alt: rgba(22, 21, 27, 0.88);
+      --text: #f7f5f0;
+      --muted: #a6a29a;
+      --accent: #d4af37;
+      --accent-light: #f3e5ab;
+      --accent-text: #0b0a0d;
+      --border: rgba(212, 175, 55, 0.24);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 50%),
+        radial-gradient(circle at 15% 80%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 50%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 28px 16px 72px;
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.35s ease, background 0.35s ease;
+    }
+
+    /* Pantalla de bloqueo por PIN */
+    .lock-screen {
+      max-width: 420px;
+      margin: 72px auto;
+      text-align: center;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 14px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Barra de búsqueda por nombre de HTML */
+    .selector-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: var(--surface-alt);
+      color: var(--accent-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent-light);
+    }
+
+    input,
+    select {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-light);
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    /* Tarjetas de resumen */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-family: var(--serif);
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1.05;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* Filtros y tabla */
+    .table-controls {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 12px 14px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge-yes,
+    .badge-no {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-yes {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-no {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-del {
+      background: transparent;
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .btn-del:hover {
+      background: rgba(239, 68, 68, 0.18);
+    }
+
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .wish-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .wish-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .wish-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--accent-light);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .selector-bar,
+      .table-controls,
+      .wishes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bloqueo privado por PIN -->
+  <section class="card lock-screen" id="lock-screen">
+    <span class="lock-badge">Acceso Privado</span>
+    <h1>Panel de Invitados</h1>
+    <p class="muted" style="margin: 8px 0 18px;">Ingresa tu PIN para consultar las confirmaciones de tus invitaciones.</p>
+    <form id="pin-form" style="display: grid; gap: 12px;">
+      <input type="password" id="pin-input" placeholder="PIN de administrador" required autocomplete="current-password" />
+      <button type="submit" class="btn">Entrar al panel</button>
+      <p id="pin-error" class="muted hidden" style="color: #fca5a5;">PIN incorrecto.</p>
+    </form>
+  </section>
+
+  <!-- Panel principal -->
+  <main class="container hidden" id="admin-panel">
+    <!-- Selector dinámico por nombre del HTML -->
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+        <div>
+          <span class="lock-badge" id="event-badge">Invitación</span>
+          <h1 id="event-title">Graduación Ing. Jenny &amp; Ing. Armando</h1>
+          <p class="muted" id="event-meta-line">Escribe el nombre del archivo HTML (ej. Graduacion.html) para cargar su tabla y estilo.</p>
+        </div>
+        <button type="button" class="btn-outline" id="btn-logout">Cerrar sesión</button>
+      </div>
+
+      <form class="selector-bar" id="event-selector-form">
+        <input
+          type="text"
+          id="html-name-input"
+          placeholder="Ej. Graduacion.html"
+          value="Graduacion.html"
+          required
+        />
+        <button type="submit" class="btn">Cargar Tabla</button>
+        <button type="button" class="btn-outline" id="btn-export-csv">Exportar CSV</button>
+      </form>
+
+      <div class="quick-pills" id="known-events-bar">
+        <span class="muted" style="font-size: 0.78rem;">Invitaciones detectadas:</span>
+      </div>
+    </section>
+
+    <!-- Resumen numérico -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-num" id="stat-total-personas">0</span>
+        <span class="stat-label">Personas Confirmadas</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-si">0</span>
+        <span class="stat-label">Registros que Asisten</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-no">0</span>
+        <span class="stat-label">No Podrán Asistir</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-deseos">0</span>
+        <span class="stat-label">Buenos Deseos</span>
+      </div>
+    </section>
+
+    <!-- Tabla de Confirmaciones -->
+    <section class="card">
+      <h2>
+        <span>Lista de Confirmaciones (RSVP)</span>
+        <span class="muted" id="active-event-id-label" style="font-family: var(--sans); font-size: 0.78rem;"></span>
+      </h2>
+
+      <div class="table-controls">
+        <input type="text" id="search-guest" placeholder="Buscar por nombre o nota..." />
+        <select id="filter-status">
+          <option value="todos">Todos los estados</option>
+          <option value="si">Solo los que sí asisten</option>
+          <option value="no">Solo los que no asisten</option>
+        </select>
+        <div class="muted" style="align-self: center; font-size: 0.84rem;" id="filtered-count">0 registros</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Asistencia</th>
+              <th>Personas</th>
+              <th>Nota / Comentario</th>
+              <th>Fecha</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="rsvp-tbody">
+            <tr>
+              <td colspan="7" class="muted" style="text-align: center; padding: 20px;">Cargando confirmaciones...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Muro de Buenos Deseos de esa invitación -->
+    <section class="card">
+      <h2>Mensajes del Muro de Deseos</h2>
+      <div class="wishes-grid" id="admin-wishes-list">
+        <p class="muted">Sin mensajes aún.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      getDocs,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { firebaseConfig } from "./firebase-config.js";
+
+    // =========================================================================
+    // PIN PRIVADO PARA ENTRAR AL PANEL (cámbialo por el que prefieras)
+    // =========================================================================
+    const ADMIN_PIN = "181226";
+
+    // Mapa local de respaldo por nombre de archivo HTML -> EVENT_ID y estilo
+    const KNOWN_TEMPLATES = {
+      "graduacion.html": {
+        eventId: "graduacion-jenny-armando-2026",
+        archivoHtml: "Graduacion.html",
+        titulo: "Fiesta de Graduación Ing. Jenny & Ing. Armando",
+        salon: "Recepciones Ruby • Viernes 18 de Diciembre, 7:00 PM",
+        tema: {
+          bg: "#07070a",
+          surface: "rgba(14, 14, 18, 0.92)",
+          surfaceAlt: "rgba(22, 21, 27, 0.88)",
+          text: "#f7f5f0",
+          muted: "#a6a29a",
+          accent: "#d4af37",
+          accentLight: "#f3e5ab",
+          accentText: "#0b0a0d",
+          border: "rgba(212, 175, 55, 0.24)",
+          serif: "'Cormorant Garamond', Georgia, serif",
+          sans: "'Plus Jakarta Sans', system-ui, sans-serif",
+          badge: "Fiesta de Graduación"
+        }
+      }
+    };
+
+    const DEFAULT_THEME = KNOWN_TEMPLATES["graduacion.html"].tema;
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let unsubscribeRsvp = null;
+    let unsubscribeWishes = null;
+    let currentRows = [];
+    let currentEventId = "graduacion-jenny-armando-2026";
+    let currentHtmlName = "Graduacion.html";
+    let firestoreEventsCache = [];
+
+    // 1. Control de acceso por PIN
+    const lockScreen = document.getElementById("lock-screen");
+    const adminPanel = document.getElementById("admin-panel");
+    const pinForm = document.getElementById("pin-form");
+    const pinInput = document.getElementById("pin-input");
+    const pinError = document.getElementById("pin-error");
+
+    function unlockPanel() {
+      sessionStorage.setItem("inv_admin_auth", "1");
+      lockScreen.classList.add("hidden");
+      adminPanel.classList.remove("hidden");
+      initAdmin();
+    }
+
+    if (sessionStorage.getItem("inv_admin_auth") === "1") {
+      unlockPanel();
+    }
+
+    pinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        pinError.classList.add("hidden");
+        unlockPanel();
+      } else {
+        pinError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", () => {
+      sessionStorage.removeItem("inv_admin_auth");
+      location.reload();
+    });
+
+    // 2. Aplicar paleta y tipografía dinámica de cada invitación
+    function applyInvitationTheme(tema = {}) {
+      const t = { ...DEFAULT_THEME, ...tema };
+      const root = document.documentElement.style;
+      root.setProperty("--bg", t.bg);
+      root.setProperty("--surface", t.surface);
+      root.setProperty("--surface-alt", t.surfaceAlt);
+      root.setProperty("--text", t.text);
+      root.setProperty("--muted", t.muted);
+      root.setProperty("--accent", t.accent);
+      root.setProperty("--accent-light", t.accentLight);
+      root.setProperty("--accent-text", t.accentText);
+      root.setProperty("--border", t.border);
+      if (t.serif) root.setProperty("--serif", t.serif);
+      if (t.sans) root.setProperty("--sans", t.sans);
+      document.getElementById("event-badge").textContent = t.badge || "Invitación";
+    }
+
+    // 3. Resolver nombre de HTML (ej. "Graduacion.html" o "Graduacion") a EVENT_ID y estilo
+    async function resolveEventByInput(rawInput) {
+      const cleaned = rawInput.trim().replace(/^.*[\\/]/, "");
+      const lower = cleaned.toLowerCase();
+      const withHtml = lower.endsWith(".html") ? lower : `${lower}.html`;
+      const slugBase = lower.replace(/\.html$/i, "");
+
+      // Primero busca en los eventos guardados en Firestore
+      const matchInDb = firestoreEventsCache.find((ev) => {
+        const file = (ev.archivoHtml || "").toLowerCase();
+        return (
+          file === withHtml ||
+          file.replace(/\.html$/i, "") === slugBase ||
+          ev.id.toLowerCase() === slugBase
+        );
+      });
+
+      if (matchInDb) {
+        return {
+          eventId: matchInDb.id,
+          archivoHtml: matchInDb.archivoHtml || cleaned,
+          titulo: matchInDb.titulo || cleaned,
+          metaLine: `${matchInDb.salon || ""} ${matchInDb.direccion ? "• " + matchInDb.direccion : ""}`.trim(),
+          tema: matchInDb.tema || KNOWN_TEMPLATES[withHtml]?.tema || DEFAULT_THEME
+        };
+      }
+
+      // Segundo busca en el mapa local KNOWN_TEMPLATES
+      if (KNOWN_TEMPLATES[withHtml]) {
+        const preset = KNOWN_TEMPLATES[withHtml];
+        const snap = await getDoc(doc(db, "eventos", preset.eventId));
+        const dbData = snap.exists() ? snap.data() : {};
+        return {
+          eventId: preset.eventId,
+          archivoHtml: preset.archivoHtml,
+          titulo: dbData.titulo || preset.titulo,
+          metaLine: dbData.salon ? `${dbData.salon} • ${dbData.direccion || ""}` : preset.salon,
+          tema: dbData.tema || preset.tema
+        };
+      }
+
+      // Tercero intenta leer directamente eventos/{slugBase} en Firestore
+      const directSnap = await getDoc(doc(db, "eventos", slugBase));
+      if (directSnap.exists()) {
+        const d = directSnap.data();
+        return {
+          eventId: slugBase,
+          archivoHtml: d.archivoHtml || cleaned,
+          titulo: d.titulo || cleaned,
+          metaLine: `${d.salon || ""} ${d.direccion ? "• " + d.direccion : ""}`.trim(),
+          tema: d.tema || DEFAULT_THEME
+        };
+      }
+
+      return {
+        eventId: slugBase,
+        archivoHtml: cleaned,
+        titulo: `Tabla de ${cleaned}`,
+        metaLine: "Mostrando registros asociados a este identificador en Firestore",
+        tema: DEFAULT_THEME
+      };
+    }
+
+    // 4. Cargar eventos existentes para botones rápidos
+    async function loadKnownEventsBar() {
+      const bar = document.getElementById("known-events-bar");
+      try {
+        const snap = await getDocs(collection(db, "eventos"));
+        firestoreEventsCache = [];
+        snap.forEach((d) => {
+          firestoreEventsCache.push({ id: d.id, ...d.data() });
+        });
+      } catch (err) {
+        console.error("No se pudieron listar eventos:", err);
+      }
+
+      const items = firestoreEventsCache.length
+        ? firestoreEventsCache.map((ev) => ({
+            label: ev.archivoHtml || `${ev.id}.html`,
+            titulo: ev.titulo || ev.id
+          }))
+        : [{ label: "Graduacion.html", titulo: "Fiesta de Graduación" }];
+
+      bar.innerHTML = '<span class="muted" style="font-size: 0.78rem;">Invitaciones detectadas:</span>';
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (item.label.toLowerCase() === currentHtmlName.toLowerCase() ? " active" : "");
+        btn.textContent = item.label;
+        btn.title = item.titulo;
+        btn.addEventListener("click", () => {
+          document.getElementById("html-name-input").value = item.label;
+          loadEventDashboard(item.label);
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    // 5. Suscribirse en tiempo real a confirmaciones y deseos del evento elegido
+    async function loadEventDashboard(htmlNameInput) {
+      const info = await resolveEventByInput(htmlNameInput);
+      currentEventId = info.eventId;
+      currentHtmlName = info.archivoHtml;
+
+      // Actualiza URL con ?evento=Graduacion.html para compartir o marcar favorito
+      const url = new URL(window.location.href);
+      url.searchParams.set("evento", info.archivoHtml);
+      window.history.replaceState({}, "", url);
+
+      applyInvitationTheme(info.tema);
+      document.getElementById("event-title").textContent = info.titulo;
+      document.getElementById("event-meta-line").textContent = info.metaLine || `Archivo: ${info.archivoHtml}`;
+      document.getElementById("active-event-id-label").textContent = `eventos/${info.eventId}`;
+
+      document.querySelectorAll(".pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.textContent.toLowerCase() === info.archivoHtml.toLowerCase());
+      });
+
+      if (unsubscribeRsvp) unsubscribeRsvp();
+      if (unsubscribeWishes) unsubscribeWishes();
+
+      const rsvpRef = collection(db, "eventos", info.eventId, "confirmaciones");
+      const qRsvp = query(rsvpRef, orderBy("creadoEn", "desc"));
+
+      unsubscribeRsvp = onSnapshot(qRsvp, (snapshot) => {
+        currentRows = [];
+        snapshot.forEach((docSnap) => {
+          currentRows.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        renderStatsAndTable();
+      }, (err) => {
+        console.error("Error leyendo confirmaciones:", err);
+      });
+
+      const wishesRef = collection(db, "eventos", info.eventId, "deseos");
+      const qWishes = query(wishesRef, orderBy("creadoEn", "desc"));
+
+      unsubscribeWishes = onSnapshot(qWishes, (snapshot) => {
+        const wishesEl = document.getElementById("admin-wishes-list");
+        document.getElementById("stat-deseos").textContent = snapshot.size;
+        wishesEl.innerHTML = "";
+
+        if (snapshot.empty) {
+          wishesEl.innerHTML = '<p class="muted">Aún no hay mensajes en el muro de esta invitación.</p>';
+          return;
+        }
+
+        snapshot.forEach((docSnap) => {
+          const w = docSnap.data();
+          const card = document.createElement("div");
+          card.className = "wish-item";
+
+          const head = document.createElement("div");
+          head.className = "wish-head";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "wish-name";
+          nameSpan.textContent = w.nombre || "Invitado";
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del";
+          delBtn.textContent = "Borrar";
+          delBtn.addEventListener("click", async () => {
+            if (confirm(`¿Eliminar el mensaje de ${w.nombre}?`)) {
+              await deleteDoc(doc(db, "eventos", info.eventId, "deseos", docSnap.id));
+            }
+          });
+
+          head.appendChild(nameSpan);
+          head.appendChild(delBtn);
+
+          const body = document.createElement("p");
+          body.style.fontSize = "0.88rem";
+          body.textContent = w.mensaje || "";
+
+          card.appendChild(head);
+          card.appendChild(body);
+          wishesEl.appendChild(card);
+        });
+      });
+    }
+
+    function renderStatsAndTable() {
+      let totalPersonas = 0;
+      let totalSi = 0;
+      let totalNo = 0;
+
+      currentRows.forEach((row) => {
+        const asiste = (row.asistencia || "").toLowerCase().startsWith("sí");
+        if (asiste) {
+          totalSi += 1;
+          totalPersonas += Number(row.personas) || 1;
+        } else {
+          totalNo += 1;
+        }
+      });
+
+      document.getElementById("stat-total-personas").textContent = totalPersonas;
+      document.getElementById("stat-si").textContent = totalSi;
+      document.getElementById("stat-no").textContent = totalNo;
+
+      const term = document.getElementById("search-guest").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("filter-status").value;
+
+      const filtered = currentRows.filter((row) => {
+        const asiste = (row.asistencia || "").toLowerCase().startsWith("sí");
+        if (statusFilter === "si" && !asiste) return false;
+        if (statusFilter === "no" && asiste) return false;
+        if (!term) return true;
+        return (
+          (row.nombre || "").toLowerCase().includes(term) ||
+          (row.nota || "").toLowerCase().includes(term)
+        );
+      });
+
+      document.getElementById("filtered-count").textContent = `${filtered.length} registro(s)`;
+      const tbody = document.getElementById("rsvp-tbody");
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="muted" style="text-align: center; padding: 20px;">No hay registros para mostrar.</td></tr>';
+        return;
+      }
+
+      filtered.forEach((row, index) => {
+        const tr = document.createElement("tr");
+        const asiste = (row.asistencia || "").toLowerCase().startsWith("sí");
+        const fechaStr = row.creadoEn && row.creadoEn.toDate
+          ? row.creadoEn.toDate().toLocaleDateString("es-MX", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+          : "Reciente";
+
+        tr.innerHTML = `
+          <td class="muted">${index + 1}</td>
+          <td style="font-weight: 600;">${escapeHtml(row.nombre || "")}</td>
+          <td><span class="${asiste ? "badge-yes" : "badge-no"}">${escapeHtml(row.asistencia || "")}</span></td>
+          <td style="font-weight: 700;">${asiste ? (row.personas || 1) : 0}</td>
+          <td class="muted">${escapeHtml(row.nota || "—")}</td>
+          <td class="muted" style="font-size: 0.8rem;">${fechaStr}</td>
+          <td></td>
+        `;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-del";
+        delBtn.textContent = "Eliminar";
+        delBtn.addEventListener("click", async () => {
+          if (confirm(`¿Eliminar el registro de ${row.nombre}?`)) {
+            await deleteDoc(doc(db, "eventos", currentEventId, "confirmaciones", row.id));
+          }
+        });
+        tr.lastElementChild.appendChild(delBtn);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Exportar CSV de la invitación activa
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      if (!currentRows.length) return;
+      const headers = ["Nombre", "Asistencia", "Personas", "Nota"];
+      const csvLines = [headers.join(",")];
+      currentRows.forEach((r) => {
+        const line = [
+          `"${(r.nombre || "").replace(/"/g, '""')}"`,
+          `"${(r.asistencia || "").replace(/"/g, '""')}"`,
+          Number(r.personas) || 0,
+          `"${(r.nota || "").replace(/"/g, '""')}"`
+        ];
+        csvLines.push(line.join(","));
+      });
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `invitados-${currentHtmlName.replace(/\.html$/i, "")}.csv`;
+      a.click();
+    });
+
+    document.getElementById("event-selector-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadEventDashboard(document.getElementById("html-name-input").value);
+    });
+
+    document.getElementById("search-guest").addEventListener("input", renderStatsAndTable);
+    document.getElementById("filter-status").addEventListener("change", renderStatsAndTable);
+
+    async function initAdmin() {
+      await loadKnownEventsBar();
+      const params = new URLSearchParams(window.location.search);
+      const initialHtml = params.get("evento") || "Graduacion.html";
+      document.getElementById("html-name-input").value = initialHtml;
+      await loadEventDashboard(initialHtml);
+    }
+  </script>
+</body>
+</html>

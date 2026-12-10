@@ -62,3 +62,7 @@ if (fs.existsSync(graduacionSource)) {
   fs.copyFileSync(graduacionSource, path.join("public", "index.html"));
   fs.copyFileSync(graduacionSource, path.join("public", "Graduacion.html"));
 }
+
+if (fs.existsSync("admin.html")) {
+  fs.copyFileSync("admin.html", path.join("public", "admin.html"));
+}
