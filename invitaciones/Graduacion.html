@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fiesta de Graduación Ing. Jenny &amp; Ing. Armando | 18 de Diciembre, 7:00 PM</title>
+  <title>Fiesta de Graduación Ing. Jenni &amp; Ing. Armando | 18 de Diciembre, 7:00 PM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -791,7 +791,7 @@
     <!-- 1. Bienvenida y Contador Regresivo -->
     <section class="card hero-card reveal">
       <span class="hero-badge">Fiesta de Graduación</span>
-      <h1>Ing. <span class="grads-names">Jenny</span> <span class="amp">&amp;</span> Ing. <span class="grads-names">Armando</span></h1>
+      <h1>Ing. <span class="grads-names">Jenni</span> <span class="amp">&amp;</span> Ing. <span class="grads-names">Armando</span></h1>
 
       <div class="ornament-divider">
         <span></span>
@@ -803,7 +803,7 @@
 
       <div class="degrees-box">
         <div class="degree-pill">
-          <div class="degree-person">Ing. Jenny</div>
+          <div class="degree-person">Ing. Jenni</div>
           <div class="degree-major">Ingeniero Forestal</div>
         </div>
         <div class="degree-pill">
@@ -933,7 +933,7 @@
         <button type="button" class="showcase-arrow prev" id="showcase-prev" aria-label="Foto anterior">&lsaquo;</button>
         <div class="showcase-panels" id="showcase-panels"></div>
         <div class="showcase-caption-overlay">
-          <div class="showcase-title" id="showcase-title">JENNY &amp; ARMANDO</div>
+          <div class="showcase-title" id="showcase-title">JENNI &amp; ARMANDO</div>
           <div class="showcase-subtitle" id="showcase-subtitle">Promoción 2026 &bull; Fiesta de Graduación</div>
         </div>
         <button type="button" class="showcase-arrow next" id="showcase-next" aria-label="Siguiente foto">&rsaquo;</button>
@@ -945,17 +945,17 @@
     <section class="card reveal" id="deseos">
       <h2>Muro de Buenos Deseos</h2>
       <div class="wishes-list" id="wishes-list">
-        <p class="empty-wishes" id="empty-wishes">Aún no hay mensajes. ¡Sé el primero en felicitar a Jenny y Armando!</p>
+        <p class="empty-wishes" id="empty-wishes">Aún no hay mensajes. ¡Sé el primero en felicitar a Jenni y Armando!</p>
       </div>
 
       <form class="wish-form" id="wish-form">
         <input type="text" id="wish-name" placeholder="Tu nombre" required />
-        <input type="text" id="wish-text" placeholder="Escribe tus felicitaciones para Jenny y Armando..." required />
+        <input type="text" id="wish-text" placeholder="Escribe tus felicitaciones para Jenni y Armando..." required />
         <button type="submit" class="btn" id="wish-submit">Publicar</button>
       </form>
     </section>
 
-    <!-- 6. Confirmación de Asistencia (RSVP en Firestore + WhatsApp) -->
+    <!-- 6. Confirmación de Asistencia (RSVP en Firestore) -->
     <section class="card reveal" id="rsvp">
       <h2>Confirmar Asistencia</h2>
       <form class="rsvp-form" id="rsvp-form">
@@ -992,7 +992,7 @@
         </div>
 
         <button type="submit" class="btn" id="rsvp-submit">Enviar confirmación</button>
-        <p class="status-msg" id="rsvp-status">¡Confirmación guardada! Abriendo WhatsApp...</p>
+        <p class="status-msg" id="rsvp-status">¡Confirmación registrada correctamente!</p>
       </form>
     </section>
   </main>
@@ -1012,12 +1012,12 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { firebaseConfig } from "../firebase-config.js";
 
-    const EVENT_ID = "graduacion-jenny-armando-2026";
+    const EVENT_ID = "graduacion-jenni-armando-2026";
     const EVENT_META = {
       archivoHtml: "Graduacion.html",
-      titulo: "Fiesta de Graduación Ing. Jenny & Ing. Armando",
+      titulo: "Fiesta de Graduación Ing. Jenni & Ing. Armando",
       carreras: {
-        jenny: "Ingeniero Forestal",
+        jenni: "Ingeniero Forestal",
         armando: "Ingeniería en Desarrollo y Gestión de Software"
       },
       fecha: "2026-12-18T19:00:00",
@@ -1179,7 +1179,7 @@
       );
     });
 
-    // 5. Galería Showcase con 4 imágenes (2 de Armando, 2 de Jenny)
+    // 5. Galería Showcase con 4 imágenes (2 de Armando, 2 de Jenni)
     const galleryPhotos = [
       {
         src: "../img/armando-1.jpeg",
@@ -1188,9 +1188,9 @@
         subtitle: "Ingeniería en Desarrollo y Gestión de Software"
       },
       {
-        src: "../img/jenny-1.jpeg",
-        alt: "Ing. Jenny - Celebración de graduación",
-        title: "ING. JENNY",
+        src: "../img/jenni-1.jpeg",
+        alt: "Ing. Jenni - Celebración de graduación",
+        title: "ING. JENNI",
         subtitle: "Ingeniero Forestal"
       },
       {
@@ -1200,9 +1200,9 @@
         subtitle: "Promoción 2026 • Recepciones Ruby"
       },
       {
-        src: "../img/jenny-2.jpeg",
-        alt: "Ing. Jenny - Fiesta de graduación",
-        title: "ING. JENNY",
+        src: "../img/jenni-2.jpeg",
+        alt: "Ing. Jenni - Fiesta de graduación",
+        title: "ING. JENNI",
         subtitle: "Promoción 2026 • Recepciones Ruby"
       }
     ];
@@ -1221,7 +1221,6 @@
       subtitleEl.textContent = activePhoto.subtitle;
       panelsContainer.innerHTML = "";
 
-      // Ordena los 4 paneles poniendo la foto activa en el centro (posición 1 de 0..3)
       const offsets = [-1, 0, 1, 2];
       offsets.forEach((offset) => {
         const photoIdx = (currentSlide + offset + galleryPhotos.length) % galleryPhotos.length;
@@ -1293,7 +1292,7 @@
       if (snapshot.empty) {
         const emptyEl = document.createElement("p");
         emptyEl.className = "empty-wishes";
-        emptyEl.textContent = "Aún no hay mensajes. ¡Sé el primero en felicitar a Jenny y Armando!";
+        emptyEl.textContent = "Aún no hay mensajes. ¡Sé el primero en felicitar a Jenni y Armando!";
         wishesList.appendChild(emptyEl);
         return;
       }
@@ -1326,11 +1325,10 @@
       }
     });
 
-    // 7. Confirmación de Asistencia (guarda en Firestore + abre WhatsApp)
+    // 7. Confirmación de Asistencia (guarda en Firestore para consultar en admin.html)
     const rsvpForm = document.getElementById("rsvp-form");
     const rsvpStatus = document.getElementById("rsvp-status");
     const rsvpSubmit = document.getElementById("rsvp-submit");
-    const hostPhone = "528443854304";
 
     rsvpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1341,6 +1339,7 @@
       const note = document.getElementById("guest-note").value.trim();
 
       rsvpSubmit.disabled = true;
+      rsvpStatus.style.display = "none";
 
       try {
         await addDoc(confirmacionesRef, {
@@ -1350,20 +1349,16 @@
           nota: note || "",
           creadoEn: serverTimestamp()
         });
+        rsvpStatus.textContent = "¡Confirmación guardada! Ya puedes verla en el panel de asistencia.";
+        rsvpStatus.style.display = "block";
+        rsvpForm.reset();
       } catch (err) {
         console.error("Error guardando confirmación en Firestore:", err);
+        rsvpStatus.textContent = "Hubo un error al guardar. Intenta de nuevo.";
+        rsvpStatus.style.display = "block";
+      } finally {
+        rsvpSubmit.disabled = false;
       }
-
-      let message = `Hola, soy *${name}*.\nConfirmación para la Fiesta de Graduación de *Ing. Jenny* (Ingeniero Forestal) e *Ing. Armando* (Ingeniería en Desarrollo y Gestión de Software) el Viernes 18 de diciembre (7:00 PM) en *Recepciones Ruby*: *${attendance}*\nPersonas: *${count}*`;
-      if (note) {
-        message += `\nNota: ${note}`;
-      }
-
-      rsvpStatus.style.display = "block";
-      rsvpSubmit.disabled = false;
-
-      const waUrl = `https://wa.me/${hostPhone}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
     });
   </script>
 </body>

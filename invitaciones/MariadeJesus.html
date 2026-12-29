@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cumpleaños #60 de María de Jesús | 9 de Enero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0907;
+      --surface: rgba(24, 17, 12, 0.92);
+      --surface-alt: rgba(38, 26, 18, 0.88);
+      --text: #f7f0e4;
+      --muted: #cbb89d;
+      --accent: #c8963e;
+      --accent-light: #f0d494;
+      --accent-text: #140d07;
+      --border: rgba(200, 150, 62, 0.32);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --display: "Cinzel", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 150, 62, 0.16), transparent 48%),
+        radial-gradient(circle at 15% 40%, rgba(120, 68, 28, 0.2), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(200, 150, 62, 0.09), transparent 50%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      padding: 36px 16px 104px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 150, 62, 0.25) 0%, rgba(200, 150, 62, 0) 70%);
+      filter: blur(90px);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-top { top: -100px; left: -90px; }
+    .glow-mid { top: 44%; right: -120px; opacity: 0.35; }
+    .glow-bottom { bottom: -100px; left: 15%; opacity: 0.4; }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(240, 212, 148, 0.16);
+      position: relative;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(200, 150, 62, 0.2);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-card {
+      text-align: center;
+      padding: 44px 28px 36px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 20px;
+      margin-bottom: 18px;
+    }
+
+    .age-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: radial-gradient(circle, rgba(200, 150, 62, 0.22), rgba(20, 13, 7, 0.9));
+      font-family: var(--display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin: 0 auto 14px;
+      box-shadow: 0 0 24px rgba(200, 150, 62, 0.22);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 6vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent-light);
+      font-style: italic;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto;
+      max-width: 280px;
+    }
+
+    .ornament-divider span {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .ornament-star {
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-quote {
+      margin-top: 16px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--text);
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .time-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 8px;
+      text-align: center;
+    }
+
+    .time-value {
+      display: block;
+      font-family: var(--display);
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 270px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      filter: sepia(35%) contrast(98%) brightness(88%);
+    }
+
+    .venue-name {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 4px;
+    }
+
+    .address-label {
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .address-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .detail-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .detail-title {
+      font-family: var(--display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .showcase-stage {
+      position: relative;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, rgba(200, 150, 62, 0.14), rgba(12, 9, 7, 0.96) 72%);
+      border: 1px solid var(--border);
+      padding: 16px 44px;
+      user-select: none;
+    }
+
+    .showcase-panels {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .showcase-panel {
+      height: 240px;
+      flex: 0 0 116px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      opacity: 0.62;
+      filter: brightness(0.75);
+      transition: all 0.4s ease;
+    }
+
+    .showcase-panel.near {
+      height: 270px;
+      flex: 0 0 136px;
+      opacity: 0.84;
+      filter: brightness(0.88);
+    }
+
+    .showcase-panel.center {
+      height: 310px;
+      flex: 0 0 180px;
+      opacity: 1;
+      filter: brightness(1);
+      border-color: var(--accent-light);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8);
+      z-index: 2;
+    }
+
+    .showcase-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-caption-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(12, 9, 7, 0.25) 0%, rgba(12, 9, 7, 0.68) 55%, rgba(12, 9, 7, 0.35) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .showcase-title {
+      font-family: var(--display);
+      font-size: clamp(1.25rem, 3.4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+    }
+
+    .showcase-subtitle {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--accent-light);
+    }
+
+    .showcase-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(24, 17, 12, 0.85);
+      border: 1px solid var(--border);
+      color: var(--accent-light);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .showcase-arrow:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .showcase-arrow.prev { left: 12px; }
+    .showcase-arrow.next { right: 12px; }
+
+    .showcase-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .showcase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(200, 150, 62, 0.3);
+      cursor: pointer;
+    }
+
+    .showcase-dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .wish-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .wish-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 2px;
+    }
+
+    .wish-body {
+      font-size: 0.9rem;
+    }
+
+    .empty-wishes {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .wish-form {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 10px;
+    }
+
+    .rsvp-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      background: rgba(20, 14, 10, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent-light);
+    }
+
+    .btn,
+    .btn-ghost {
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #e2be6d 0%, #b8842c 55%, #f0d494 100%);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-light);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(200, 150, 62, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent-light);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-light);
+      background: rgba(200, 150, 62, 0.1);
+    }
+
+    .status-msg {
+      font-size: 0.9rem;
+      color: var(--accent-light);
+      display: none;
+    }
+
+    .music-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 50;
+      background: rgba(24, 17, 12, 0.95);
+      border: 1px solid var(--border);
+      color: var(--accent-light);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .music-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #786a5a;
+    }
+
+    .music-fab.playing .music-dot {
+      background: var(--accent-light);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    @media (max-width: 700px) {
+      .location-grid,
+      .form-row,
+      .details-grid,
+      .wish-form {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .showcase-panel { flex: 0 0 70px; height: 190px; }
+      .showcase-panel.near { flex: 0 0 84px; height: 215px; }
+      .showcase-panel.center { flex: 0 0 120px; height: 250px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-mid"></div>
+  <div class="ambient-glow glow-bottom"></div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="../mic/musica-ambiental.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button type="button" class="music-fab" id="music-toggle" aria-label="Activar o silenciar música">
+    <span class="music-dot"></span>
+    <span id="music-label">Música: Off</span>
+  </button>
+
+  <main class="container">
+    <section class="card hero-card reveal">
+      <span class="hero-badge">Celebración Vaquera</span>
+      <div class="age-seal">60</div>
+      <h1>María de Jesús</h1>
+
+      <div class="ornament-divider">
+        <span></span>
+        <span class="ornament-star">&#9733;</span>
+        <span></span>
+      </div>
+
+      <p class="subtitle">9 de Enero &bull; A partir de las 10:00 AM &bull; Casa del Pueblo Buenavista</p>
+      <p class="hero-quote">“Sesenta años de historias, cariño y buenos caminos. Acompáñame a celebrar.”</p>
+
+      <div class="hero-actions">
+        <a href="#ubicacion" class="btn-ghost">Ver ubicación</a>
+        <a href="#rsvp" class="btn">Confirmar asistencia</a>
+      </div>
+
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box">
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Segundos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="ubicacion">
+      <h2>Ubicación</h2>
+      <div class="location-grid">
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps?q=Buenavista+Saltillo+Coahuila&z=14&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de Casa del Pueblo Buenavista">
+          </iframe>
+        </div>
+        <div>
+          <p class="address-label">Lugar</p>
+          <p class="venue-name">Casa del Pueblo Buenavista</p>
+          <p class="address-text">Celebración a partir de las 10:00 AM.</p>
+          <a
+            id="btn-como-llegar"
+            class="btn"
+            href="https://www.google.com/maps/dir/?api=1&destination=Buenavista+Saltillo+Coahuila"
+            target="_blank"
+            rel="noopener noreferrer">
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="detalles">
+      <h2>Detalles de la Fiesta</h2>
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-title">Inicio del Evento</div>
+          <div class="detail-text">9 de enero a partir de las 10:00 AM.</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-title">Modo Vaquero</div>
+          <div class="detail-text">Estilo vaquero a partir de las 7:00 PM (sombrero y botas bienvenidos).</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-title">Motivo</div>
+          <div class="detail-text">Celebración de los 60 años de María de Jesús.</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-title">Sede</div>
+          <div class="detail-text">Casa del Pueblo Buenavista.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="galeria">
+      <h2>Galería</h2>
+      <div class="showcase-stage">
+        <button type="button" class="showcase-arrow prev" id="showcase-prev" aria-label="Foto anterior">&lsaquo;</button>
+        <div class="showcase-panels" id="showcase-panels"></div>
+        <div class="showcase-caption-overlay">
+          <div class="showcase-title" id="showcase-title">MARÍA DE JESÚS</div>
+          <div class="showcase-subtitle" id="showcase-subtitle">60 Años &bull; Estilo Vaquero</div>
+        </div>
+        <button type="button" class="showcase-arrow next" id="showcase-next" aria-label="Siguiente foto">&rsaquo;</button>
+      </div>
+      <div class="showcase-dots" id="showcase-dots"></div>
+    </section>
+
+    <section class="card reveal" id="deseos">
+      <h2>Muro de Felicitaciones</h2>
+      <div class="wishes-list" id="wishes-list">
+        <p class="empty-wishes">Aún no hay mensajes. ¡Sé el primero en felicitar a María de Jesús!</p>
+      </div>
+      <form class="wish-form" id="wish-form">
+        <input type="text" id="wish-name" placeholder="Tu nombre" required />
+        <input type="text" id="wish-text" placeholder="Escribe un mensaje para sus 60 años..." required />
+        <button type="submit" class="btn" id="wish-submit">Publicar</button>
+      </form>
+    </section>
+
+    <section class="card reveal" id="rsvp">
+      <h2>Confirmar Asistencia</h2>
+      <form class="rsvp-form" id="rsvp-form">
+        <div class="form-row">
+          <div>
+            <label for="guest-name">Nombre completo</label>
+            <input type="text" id="guest-name" placeholder="Ej. Roberto Salas" required />
+          </div>
+          <div>
+            <label for="attendance">¿Asistirás?</label>
+            <select id="attendance" required>
+              <option value="Sí, ahí estaré">Sí, ahí estaré</option>
+              <option value="No podré asistir">No podré asistir</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="guests-count">Número de personas (incluyéndote, máx. 6)</label>
+            <select id="guests-count">
+              <option value="1">1 persona</option>
+              <option value="2">2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+              <option value="5">5 personas</option>
+              <option value="6">6 personas</option>
+            </select>
+          </div>
+          <div>
+            <label for="guest-note">Nota (opcional)</label>
+            <input type="text" id="guest-note" placeholder="Llegada en la mañana o en la noche..." />
+          </div>
+        </div>
+        <button type="submit" class="btn" id="rsvp-submit">Enviar confirmación</button>
+        <p class="status-msg" id="rsvp-status">¡Confirmación guardada!</p>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, doc, setDoc, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { firebaseConfig } from "../firebase-config.js";
+
+    const EVENT_ID = "cumpleanos-mariadejesus-60";
+    const EVENT_META = {
+      archivoHtml: "MariadeJesus.html",
+      titulo: "Cumpleaños #60 de María de Jesús",
+      fecha: "2027-01-09T10:00:00",
+      salon: "Casa del Pueblo Buenavista",
+      direccion: "9 de enero desde las 10:00 AM · Vaqueros desde las 7:00 PM",
+      tema: {
+        bg: "#0c0907",
+        surface: "rgba(24, 17, 12, 0.92)",
+        surfaceAlt: "rgba(38, 26, 18, 0.88)",
+        text: "#f7f0e4",
+        muted: "#cbb89d",
+        accent: "#c8963e",
+        accentLight: "#f0d494",
+        accentText: "#140d07",
+        border: "rgba(200, 150, 62, 0.32)",
+        serif: "'Cormorant Garamond', Georgia, serif",
+        sans: "'Plus Jakarta Sans', system-ui, sans-serif",
+        badge: "Celebración Vaquera · 60 Años"
+      }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    setDoc(doc(db, "eventos", EVENT_ID), EVENT_META, { merge: true }).catch(console.error);
+    const confirmacionesRef = collection(db, "eventos", EVENT_ID, "confirmaciones");
+    const deseosRef = collection(db, "eventos", EVENT_ID, "deseos");
+
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
+      }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Música ambiental desde que entran (con respaldo al primer toque/clic)
+    const bgMusic = document.getElementById("bg-music");
+    const musicToggle = document.getElementById("music-toggle");
+    const musicLabel = document.getElementById("music-label");
+    let isPlaying = false;
+    let userMuted = false;
+    bgMusic.volume = 0.35;
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      musicToggle.classList.toggle("playing", playing);
+      musicLabel.textContent = playing ? "Música: On" : "Música: Off";
+    }
+
+    async function tryStartMusic() {
+      if (userMuted || isPlaying) return;
+      try {
+        await bgMusic.play();
+        setPlayingState(true);
+        removeUnlockListeners();
+      } catch (_) { setPlayingState(false); }
+    }
+
+    function handleFirstInteraction() {
+      if (userMuted || isPlaying) return removeUnlockListeners();
+      tryStartMusic();
+    }
+
+    function removeUnlockListeners() {
+      document.removeEventListener("pointerdown", handleFirstInteraction);
+      document.removeEventListener("keydown", handleFirstInteraction);
+    }
+
+    document.addEventListener("pointerdown", handleFirstInteraction, { passive: true });
+    document.addEventListener("keydown", handleFirstInteraction, { passive: true });
+
+    musicToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        bgMusic.pause();
+        userMuted = true;
+        setPlayingState(false);
+        removeUnlockListeners();
+      } else {
+        userMuted = false;
+        bgMusic.play().then(() => { setPlayingState(true); removeUnlockListeners(); }).catch(() => {});
+      }
+    });
+    tryStartMusic();
+
+    // Contador regresivo al próximo 9 de enero a las 10:00 AM
+    function getNextJan9() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(year, 0, 9, 10, 0, 0).getTime();
+      if (target <= now.getTime()) {
+        target = new Date(year + 1, 0, 9, 10, 0, 0).getTime();
+      }
+      return target;
+    }
+    const eventDate = getNextJan9();
+
+    function updateCountdown() {
+      const diff = eventDate - Date.now();
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<p style="grid-column: 1 / -1; text-align: center; font-weight: 700; color: var(--accent-light);">¡La celebración ya comenzó!</p>';
+        return;
+      }
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Galería vaquera (4 fotos en ../img/)
+    const galleryPhotos = [
+      { src: "../img/mariadejesus-1.jpeg", alt: "María de Jesús", title: "MARÍA DE JESÚS", subtitle: "60 Años • Casa del Pueblo Buenavista" },
+      { src: "../img/mariadejesus-2.jpeg", alt: "Estilo vaquero", title: "ESTILO VAQUERO", subtitle: "A partir de las 7:00 PM" },
+      { src: "../img/mariadejesus-3.jpeg", alt: "Celebración", title: "9 DE ENERO", subtitle: "Iniciamos a las 10:00 AM" },
+      { src: "../img/mariadejesus-4.jpeg", alt: "Familia y amigos", title: "60 ANIVERSARIO", subtitle: "Buenavista" }
+    ];
+    let currentSlide = 0;
+    const panelsEl = document.getElementById("showcase-panels");
+    const dotsEl = document.getElementById("showcase-dots");
+
+    function renderShowcase(idx) {
+      currentSlide = (idx + galleryPhotos.length) % galleryPhotos.length;
+      const active = galleryPhotos[currentSlide];
+      document.getElementById("showcase-title").textContent = active.title;
+      document.getElementById("showcase-subtitle").textContent = active.subtitle;
+      panelsEl.innerHTML = "";
+      [-1, 0, 1, 2].forEach((offset) => {
+        const photo = galleryPhotos[(currentSlide + offset + galleryPhotos.length) % galleryPhotos.length];
+        const panel = document.createElement("div");
+        panel.className = "showcase-panel" + (offset === 0 ? " center" : Math.abs(offset) === 1 ? " near" : "");
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = photo.alt;
+        img.loading = "lazy";
+        panel.appendChild(img);
+        panelsEl.appendChild(panel);
+      });
+      dotsEl.innerHTML = "";
+      galleryPhotos.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "showcase-dot" + (i === currentSlide ? " active" : "");
+        dot.addEventListener("click", () => renderShowcase(i));
+        dotsEl.appendChild(dot);
+      });
+    }
+    document.getElementById("showcase-prev").addEventListener("click", () => renderShowcase(currentSlide - 1));
+    document.getElementById("showcase-next").addEventListener("click", () => renderShowcase(currentSlide + 1));
+    renderShowcase(0);
+
+    // Muro de felicitaciones
+    const wishesList = document.getElementById("wishes-list");
+    onSnapshot(query(deseosRef, orderBy("creadoEn", "desc")), (snap) => {
+      wishesList.innerHTML = "";
+      if (snap.empty) {
+        wishesList.innerHTML = '<p class="empty-wishes">Aún no hay mensajes. ¡Sé el primero en felicitar a María de Jesús!</p>';
+        return;
+      }
+      snap.forEach((d) => {
+        const data = d.data();
+        const card = document.createElement("div");
+        card.className = "wish-card";
+        card.innerHTML = `<div class="wish-author"></div><div class="wish-body"></div>`;
+        card.querySelector(".wish-author").textContent = data.nombre || "";
+        card.querySelector(".wish-body").textContent = data.mensaje || "";
+        wishesList.appendChild(card);
+      });
+    });
+
+    document.getElementById("wish-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("wish-name").value.trim();
+      const mensaje = document.getElementById("wish-text").value.trim();
+      if (!nombre || !mensaje) return;
+      await addDoc(deseosRef, { nombre, mensaje, creadoEn: serverTimestamp() });
+      e.target.reset();
+    });
+
+    // Confirmación RSVP
+    const rsvpStatus = document.getElementById("rsvp-status");
+    document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("rsvp-submit");
+      btn.disabled = true;
+      try {
+        await addDoc(confirmacionesRef, {
+          nombre: document.getElementById("guest-name").value.trim(),
+          asistencia: document.getElementById("attendance").value,
+          personas: Number(document.getElementById("guests-count").value),
+          nota: document.getElementById("guest-note").value.trim() || "",
+          creadoEn: serverTimestamp()
+        });
+        rsvpStatus.textContent = "¡Confirmación guardada!";
+        rsvpStatus.style.display = "block";
+        e.target.reset();
+      } catch (err) {
+        console.error(err);
+        rsvpStatus.textContent = "Error al guardar. Intenta de nuevo.";
+        rsvpStatus.style.display = "block";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
