@@ -68,6 +68,9 @@ if (fs.existsSync(mariaSource)) {
   fs.copyFileSync(mariaSource, path.join("public", "MariadeJesus.html"));
 }
 
-if (fs.existsSync("admin.html")) {
+const adminSource = path.join("invitaciones", "admin.html");
+if (fs.existsSync(adminSource)) {
+  fs.copyFileSync(adminSource, path.join("public", "admin.html"));
+} else if (fs.existsSync("admin.html")) {
   fs.copyFileSync("admin.html", path.join("public", "admin.html"));
 }
