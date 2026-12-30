@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cumpleaños #60 de María de Jesús | 9 de Enero</title>
+
+  <!-- Vista previa al compartir el link (Open Graph / Twitter) -->
+  <meta name="description" content="9 de enero desde las 5:00 PM · Estilo vaquero desde las 7:00 PM · Casa del Pueblo Buenavista, Saltillo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Celebración Vaquera · 60 Años" />
+  <meta property="og:title" content="Cumpleaños #60 de María de Jesús · 9 de Enero" />
+  <meta property="og:description" content="Te esperamos a partir de las 5:00 PM (vaqueros desde las 7:00 PM) en Casa del Pueblo Buenavista." />
+  <meta property="og:url" content="https://TU-DOMINIO.vercel.app/MariadeJesus.html" />
+  <meta property="og:image" content="https://TU-DOMINIO.vercel.app/img/F1.jpeg" />
+  <meta property="og:image:secure_url" content="https://TU-DOMINIO.vercel.app/img/F1.jpeg" />
+  <meta property="og:image:alt" content="María de Jesús - Celebración de 60 años" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="theme-color" content="#c8963e" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cumpleaños #60 de María de Jesús · 9 de Enero" />
+  <meta name="twitter:description" content="A partir de las 5:00 PM · Casa del Pueblo Buenavista, Saltillo." />
+  <meta name="twitter:image" content="https://TU-DOMINIO.vercel.app/img/F1.jpeg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -646,7 +667,7 @@
         <span></span>
       </div>
 
-      <p class="subtitle">9 de Enero &bull; A partir de las 10:00 AM &bull; Casa del Pueblo Buenavista</p>
+      <p class="subtitle">9 de Enero &bull; A partir de las 5:00 PM &bull; Casa del Pueblo Buenavista</p>
       <p class="hero-quote">“Sesenta años de historias, cariño y buenos caminos. Acompáñame a celebrar.”</p>
 
       <div class="hero-actions">
@@ -679,7 +700,7 @@
       <div class="location-grid">
         <div class="map-box">
           <iframe
-            src="https://www.google.com/maps?q=Buenavista+Saltillo+Coahuila&z=14&output=embed"
+            src="https://www.google.com/maps?q=Dr.+Luis+Alberto+Aguirre+Uribe+65,+Eulalio+Guti%C3%A9rrez+Trevi%C3%B1o,+25315+Saltillo,+Coah.&z=16&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             title="Mapa de Casa del Pueblo Buenavista">
@@ -688,11 +709,11 @@
         <div>
           <p class="address-label">Lugar</p>
           <p class="venue-name">Casa del Pueblo Buenavista</p>
-          <p class="address-text">Celebración a partir de las 10:00 AM.</p>
+          <p class="address-text">Dr. Luis Alberto Aguirre Uribe 65, Eulalio Gutiérrez Treviño, 25315 Saltillo, Coah.</p>
           <a
             id="btn-como-llegar"
             class="btn"
-            href="https://www.google.com/maps/dir/?api=1&destination=Buenavista+Saltillo+Coahuila"
+            href="https://www.google.com/maps/dir/?api=1&destination=Dr.+Luis+Alberto+Aguirre+Uribe+65,+Eulalio+Guti%C3%A9rrez+Trevi%C3%B1o,+25315+Saltillo,+Coah."
             target="_blank"
             rel="noopener noreferrer">
             Cómo llegar
@@ -705,8 +726,8 @@
       <h2>Detalles de la Fiesta</h2>
       <div class="details-grid">
         <div class="detail-box">
-          <div class="detail-title">Inicio del Evento</div>
-          <div class="detail-text">9 de enero a partir de las 10:00 AM.</div>
+          <div class="detail-title">Inicio de la Fiesta</div>
+          <div class="detail-text">9 de enero a partir de las 5:00 PM.</div>
         </div>
         <div class="detail-box">
           <div class="detail-title">Modo Vaquero</div>
@@ -779,7 +800,7 @@
           </div>
           <div>
             <label for="guest-note">Nota (opcional)</label>
-            <input type="text" id="guest-note" placeholder="Llegada en la mañana o en la noche..." />
+            <input type="text" id="guest-note" placeholder="Llegada a las 5:00 PM o en la noche..." />
           </div>
         </div>
         <button type="submit" class="btn" id="rsvp-submit">Enviar confirmación</button>
@@ -799,9 +820,9 @@
     const EVENT_META = {
       archivoHtml: "MariadeJesus.html",
       titulo: "Cumpleaños #60 de María de Jesús",
-      fecha: "2027-01-09T10:00:00",
+      fecha: "2027-01-09T17:00:00",
       salon: "Casa del Pueblo Buenavista",
-      direccion: "9 de enero desde las 10:00 AM · Vaqueros desde las 7:00 PM",
+      direccion: "Dr. Luis Alberto Aguirre Uribe 65, Eulalio Gutiérrez Treviño, 25315 Saltillo, Coah.",
       tema: {
         bg: "#0c0907",
         surface: "rgba(24, 17, 12, 0.92)",
@@ -833,7 +854,6 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Música ambiental desde que entran (con respaldo al primer toque/clic)
     const bgMusic = document.getElementById("bg-music");
     const musicToggle = document.getElementById("music-toggle");
     const musicLabel = document.getElementById("music-label");
@@ -883,13 +903,12 @@
     });
     tryStartMusic();
 
-    // Contador regresivo al próximo 9 de enero a las 10:00 AM
     function getNextJan9() {
       const now = new Date();
       let year = now.getFullYear();
-      let target = new Date(year, 0, 9, 10, 0, 0).getTime();
+      let target = new Date(year, 0, 9, 17, 0, 0).getTime();
       if (target <= now.getTime()) {
-        target = new Date(year + 1, 0, 9, 10, 0, 0).getTime();
+        target = new Date(year + 1, 0, 9, 17, 0, 0).getTime();
       }
       return target;
     }
@@ -910,11 +929,29 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Galería vaquera (4 fotos en ../img/)
+    const btnRoute = document.getElementById("btn-como-llegar");
+    const destinationQuery = "Dr. Luis Alberto Aguirre Uribe 65, Eulalio Gutiérrez Treviño, 25315 Saltillo, Coah.";
+
+    btnRoute.addEventListener("click", (e) => {
+      if (!navigator.geolocation) return;
+      e.preventDefault();
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const origin = `${pos.coords.latitude},${pos.coords.longitude}`;
+          const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destinationQuery)}&travelmode=driving`;
+          window.open(url, "_blank", "noopener,noreferrer");
+        },
+        () => {
+          window.open(btnRoute.href, "_blank", "noopener,noreferrer");
+        },
+        { timeout: 4000 }
+      );
+    });
+
     const galleryPhotos = [
       { src: "../img/F1.jpeg", alt: "María de Jesús", title: "MARÍA DE JESÚS", subtitle: "60 Años • Casa del Pueblo Buenavista" },
       { src: "../img/F2.jpeg", alt: "Estilo vaquero", title: "ESTILO VAQUERO", subtitle: "A partir de las 7:00 PM" },
-      { src: "../img/F3.jpeg", alt: "Celebración", title: "9 DE ENERO"},
+      { src: "../img/F3.jpeg", alt: "Celebración", title: "9 DE ENERO", subtitle: "" },
       { src: "../img/F4.jpeg", alt: "Familia y amigos", title: "60 ANIVERSARIO", subtitle: "Buenavista" }
     ];
     let currentSlide = 0;
@@ -924,8 +961,10 @@
     function renderShowcase(idx) {
       currentSlide = (idx + galleryPhotos.length) % galleryPhotos.length;
       const active = galleryPhotos[currentSlide];
+      const subtitleEl = document.getElementById("showcase-subtitle");
       document.getElementById("showcase-title").textContent = active.title;
-      document.getElementById("showcase-subtitle").textContent = active.subtitle;
+      subtitleEl.textContent = active.subtitle || "";
+      subtitleEl.style.display = active.subtitle ? "block" : "none";
       panelsEl.innerHTML = "";
       [-1, 0, 1, 2].forEach((offset) => {
         const photo = galleryPhotos[(currentSlide + offset + galleryPhotos.length) % galleryPhotos.length];
@@ -951,7 +990,6 @@
     document.getElementById("showcase-next").addEventListener("click", () => renderShowcase(currentSlide + 1));
     renderShowcase(0);
 
-    // Muro de felicitaciones
     const wishesList = document.getElementById("wishes-list");
     onSnapshot(query(deseosRef, orderBy("creadoEn", "desc")), (snap) => {
       wishesList.innerHTML = "";
@@ -979,7 +1017,6 @@
       e.target.reset();
     });
 
-    // Confirmación RSVP
     const rsvpStatus = document.getElementById("rsvp-status");
     document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
       e.preventDefault();
